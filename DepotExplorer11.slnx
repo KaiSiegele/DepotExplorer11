@@ -1,3 +1,5 @@
 <Solution>
+  <Project Path="Basics/Basics.csproj" Id="b127a232-be99-43b0-8141-b5d5ca311ae8" />
   <Project Path="DepotExplorer/DepotExplorer.csproj" Id="57421c1d-7927-402e-b27d-7c75612401ad" />
+  <Project Path="Tools/Tools.csproj" Id="9ba86a01-4d50-4909-a87c-2a09f1712551" />
 </Solution>
