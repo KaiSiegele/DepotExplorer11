@@ -104,6 +104,15 @@ namespace Tools
             return s.HasMinLenght(1) && s.All(c => char.IsDigit(c));
         }
 
+        /// <summary>
+        /// Stellt fest, ob die Zeichenkette eine gueltige Kontonummer ist
+        /// z. B. DE12 3456 7890
+        /// </summary>
+        public static bool IsKontoNummer(this string s)
+        {
+            return s.HasMinLenght(12) && s.Take(2).All(c => char.IsUpper(c)) && s.Skip(2).All(c => char.IsDigit(c));
+        }
+        
         private static bool IsAddition(this string s)
         {
             return s.HasMinLenght(1) && s.All(c => char.IsLower(c));
