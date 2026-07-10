@@ -70,7 +70,7 @@ namespace Basics
         /// <returns>Erzeugtes Objekt</returns>
         public static T CreateDefault<T>(ObjectState objectState = ObjectState.Stored) where T : BaseObject
         {
-            T obj = Activator.CreateInstance(typeof(T)) as T;
+            T? obj = Activator.CreateInstance(typeof(T)) as T;
             obj.ObjectState = objectState;
             return obj;
         }
@@ -241,7 +241,7 @@ namespace Basics
         public bool UpdateValue(string propName, object value)
         {
             bool result = false;
-            PropertyInfo propInfo = GetType().GetProperty(propName);
+            var propInfo = GetType().GetProperty(propName);
             if (propInfo != null)
             {
                 try
@@ -314,7 +314,7 @@ namespace Basics
         private object GetValue(string propName, Type propType, bool checkType)
         {
             object value = null;
-            PropertyInfo propInfo = GetType().GetProperty(propName);
+            var propInfo = GetType().GetProperty(propName);
             if (propInfo != null)
             {
                 if (!checkType || propInfo.PropertyType == propType)

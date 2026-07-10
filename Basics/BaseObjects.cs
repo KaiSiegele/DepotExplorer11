@@ -30,13 +30,13 @@ namespace Basics
     /// Signatur für eine Callback-Methode, um zu erfahren,
     /// dass Objekte (aus der Datenbank) geladen werden
     /// </summary>
-    public delegate void OnBaseObjectsLoading(BaseObject bo);
+    public delegate void OnBaseObjectsLoading(BaseObject? bo);
 
     /// <summary>
     /// Signatur für eine Callback-Methode, um zu erfahren,
     /// dass Objekte (aus der Datenbank) geladen wurden
     /// </summary>
-    public delegate void OnBaseObjectsLoaded(BaseObject bo);
+    public delegate void OnBaseObjectsLoaded(BaseObject? bo);
 
 
     /// <summary>
@@ -53,13 +53,6 @@ namespace Basics
     /// </summary>
     public class BaseObjects : Dictionary<int, BaseObject>
     {
-        /// <summary>
-        /// Constructor
-        /// </summary>
-        public BaseObjects()
-        {
-        }
-
         #region Methoden, um ueber die Id den Namen zu erfragen und umgekehrt
         /// <summary>
         /// Gibt die Id des Objekts mit dem übergebenen Namen zurück
@@ -69,7 +62,7 @@ namespace Basics
         public int GetObjectId(string name)
         {
             int id;
-            BaseObject bo = GetSingleObject<BaseObject>(b => b.Name == name);
+            BaseObject? bo = GetSingleObject<BaseObject>(b => b.Name == name);
             if (bo != null)
             {
                 id = bo.Id;
@@ -88,7 +81,7 @@ namespace Basics
         /// <returns>Name des Objekts, string.Empty falls kein Objekt vorhanden</returns>
         public string GetObjectName(int id)
         {
-            BaseObject bo;
+            BaseObject? bo = null;
             if (TryGetValue(id, out bo))
             {
                 return bo.Name;
@@ -125,7 +118,7 @@ namespace Basics
         /// </summary>
         /// <param name="name"></param>
         /// <returns>Gefundenes Objekt</returns>
-        public BaseObject this[string name]
+        public BaseObject? this[string name]
         {
             get
             {
@@ -212,7 +205,7 @@ namespace Basics
         /// <typeparam name="T">Abgeleiteter Typ des Objekts</typeparam>
         /// <param name="praed">Gesuchte Eigenschaft</param>
         /// <returns>Gefundenes Objekt, null falls nicht vorhanden oder Typ falsch ist</returns>
-        public T GetFirstObject<T>(Func<T, bool> praed) where T : BaseObject
+        public T? GetFirstObject<T>(Func<T, bool> praed) where T : BaseObject
         {
             return GetObjects<T>(praed).FirstOrDefault<T>();
         }
@@ -224,7 +217,7 @@ namespace Basics
         /// <typeparam name="T">Abgeleiteter Typ des Objekts</typeparam>
         /// <param name="praed">Gesuchte Eigenschaft</param>
         /// <returns>Gefundenes Objekt, null falls nicht vorhanden oder Typ falsch ist</returns>
-        public T GetSingleObject<T>(Func<T, bool> praed) where T : BaseObject
+        public T? GetSingleObject<T>(Func<T, bool> praed) where T : BaseObject
         {
             return GetObjects<T>(praed).SingleOrDefault<T>();
         }
@@ -249,7 +242,7 @@ namespace Basics
         {
             foreach (var kvp in this)
             {
-                T objectToUpdate = kvp.Value as T;
+                T? objectToUpdate = kvp.Value as T;
                 if (objectToUpdate != null)
                 {
                     action(objectToUpdate);
@@ -334,7 +327,7 @@ namespace Basics
         /// beendet wurde.
         /// </summary>
         /// <param name="bo">Objekt zu dem die zu füllende Liste gehört</param>
-        public void LoadObjectsFinished(BaseObject bo)
+        public void LoadObjectsFinished(BaseObject? bo)
         {
             if (Loaded != null)
             {
@@ -347,7 +340,7 @@ namespace Basics
         /// begonnen wird.
         /// </summary>
         /// <param name="bo">Objekt zu dem die zu füllende Liste gehört</param>
-        public void StartsLoadingObjects(BaseObject bo)
+        public void StartsLoadingObjects(BaseObject? bo)
         {
             if (Loading != null)
             {
