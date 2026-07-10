@@ -20,8 +20,8 @@ namespace RecordsCollectionData
     {
         public static void AddValidations()
         {
-            BaseValidations.AddValidation<Interpret>(new EnumValidation<Country>("Country"));
-            BaseValidations.AddValidation<Interpret>(new IntegerRangeValidation("Members", 1, false, 8, false));
+            BaseValidations.AddValidation<Interpret>(new EnumValidation<Country>("Country", "Land"));
+            BaseValidations.AddValidation<Interpret>(new IntegerRangeValidation("Members", "Musiker", 1, false, 8, false));
         }
 
         public Interpret(int id, string name, Country country, int members, DateTime founded)

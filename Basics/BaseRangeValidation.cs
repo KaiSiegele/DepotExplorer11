@@ -8,8 +8,8 @@ namespace Basics
     /// </summary>
     public abstract class BaseRangeValidation : BaseValidation
     {
-        protected BaseRangeValidation(string fieldname, bool checkMinimum, bool includeMinimum, bool checkMaximum, bool includeMaximum)
-          : base(fieldname)
+        protected BaseRangeValidation(string fieldname, string displayFieldName, bool checkMinimum, bool includeMinimum, bool checkMaximum, bool includeMaximum)
+          : base(fieldname, displayFieldName)
         {
             CheckMinimum = checkMinimum;
             IncludeMinimum = includeMinimum;
@@ -41,7 +41,7 @@ namespace Basics
                 {
                     if (compareResult < 0)
                     {
-                        error = Resource.ResourceManager.GetMessageFromResource("NumericValidation_MayNotSmallerThanValue", FieldName, minValue);
+                        error = Resource.ResourceManager.GetMessageFromResource("NumericValidation_MayNotSmallerThanValue", DisplayFieldName, minValue);
                         result = false;
                     }
                 }
@@ -49,7 +49,7 @@ namespace Basics
                 {
                     if (compareResult <= 0)
                     {
-                        error = Resource.ResourceManager.GetMessageFromResource("NumericValidation_MustBiggerThanValue", FieldName, minValue);
+                        error = Resource.ResourceManager.GetMessageFromResource("NumericValidation_MustBiggerThanValue", DisplayFieldName, minValue);
                         result = false;
                     }
                 }
@@ -61,7 +61,7 @@ namespace Basics
                 {
                     if (compareResult > 0)
                     {
-                        error = Resource.ResourceManager.GetMessageFromResource("NumericValidation_MayNotBiggerThanValue", FieldName, maxValue);
+                        error = Resource.ResourceManager.GetMessageFromResource("NumericValidation_MayNotBiggerThanValue", DisplayFieldName, maxValue);
                         result = false;
                     }
                 }
@@ -69,7 +69,7 @@ namespace Basics
                 {
                     if (compareResult >= 0)
                     {
-                        error = Resource.ResourceManager.GetMessageFromResource("NumericValidation_MustSmallerThanValue", FieldName, maxValue);
+                        error = Resource.ResourceManager.GetMessageFromResource("NumericValidation_MustSmallerThanValue", DisplayFieldName, maxValue);
                         result = false;
                     }
                 }

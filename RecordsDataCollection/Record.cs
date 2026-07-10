@@ -19,10 +19,10 @@ namespace RecordsCollectionData
     {
         public static void AddValidations()
         {
-            BaseValidations.AddValidation<Record>(new StringValidation("Name", 4, 16));
-            BaseValidations.AddValidation<Record>(new EnumValidation<Genre>("Genre"));
-            BaseValidations.AddValidation<Record>(new LinkValidation("Interpret"));
-            BaseValidations.AddValidation<Record>(new DoubleRangeValidation("Stars", 1.0, true, 5.0, true));
+            BaseValidations.AddValidation<Record>(new StringValidation("Name", "Name", 4, 16));
+            BaseValidations.AddValidation<Record>(new EnumValidation<Genre>("Genre", "Genre"));
+            BaseValidations.AddValidation<Record>(new LinkValidation("Interpret", "Interpret"));
+            BaseValidations.AddValidation<Record>(new DoubleRangeValidation("Stars", "Sterne", 1.0, true, 5.0, true));
         }
 
 

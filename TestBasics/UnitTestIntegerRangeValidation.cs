@@ -10,32 +10,8 @@ namespace TestValidations
     /// Zusammenfassungsbeschreibung für UnitTestBaseRangeValidation
     /// </summary>
     [TestClass]
-    public class UnitTestBaseRangeValidation
+    public class UnitTestIntegerRangeValidation
     {
-        public UnitTestBaseRangeValidation()
-        {
-            //
-            // TODO: Konstruktorlogik hier hinzufügen
-            //
-        }
-
-        private TestContext testContextInstance;
-
-        /// <summary>
-        ///Ruft den Textkontext mit Informationen über
-        ///den aktuellen Testlauf sowie Funktionalität für diesen auf oder legt diese fest.
-        ///</summary>
-        public TestContext TestContext
-        {
-            get
-            {
-                return testContextInstance;
-            }
-            set
-            {
-                testContextInstance = value;
-            }
-        }
 
         #region Zusätzliche Testattribute
         //
@@ -62,17 +38,17 @@ namespace TestValidations
         [TestMethod]
         public void TestClosedRangeIncludingBothLimits()
         {
-            validation = new IntegerRangeValidation("Jahr", PragerFensterSturz, true, WestfaelischerFrieden, true);
+            validation = new IntegerRangeValidation("Jahr", "Jahr", PragerFensterSturz, true, WestfaelischerFrieden, true);
 
             Assert.IsFalse(CheckInput(Urknall));
             Assert.IsFalse(CheckInput(EntdeckungAmerikas));
-            Assert.IsFalse(CheckInput(PragerFensterSturz - 1));
+            Assert.IsFalse(CheckInput(LetztesFriedensjahr));
             Assert.IsTrue(CheckInput(PragerFensterSturz));
-            Assert.IsTrue(CheckInput(PragerFensterSturz + 1));
+            Assert.IsTrue(CheckInput(FriedrichWinterkoenig));
             Assert.IsTrue(CheckInput(ErmordungWallensteins));
-            Assert.IsTrue(CheckInput(WestfaelischerFrieden - 1));
+            Assert.IsTrue(CheckInput(UlmerWaffenstillstand));
             Assert.IsTrue(CheckInput(WestfaelischerFrieden));
-            Assert.IsFalse(CheckInput(WestfaelischerFrieden + 1));
+            Assert.IsFalse(CheckInput(ErstesFriedensjahr));
             Assert.IsFalse(CheckInput(Mondlandung));
             Assert.IsFalse(CheckInput(SanktNimmerleinsTag));
         }
@@ -80,17 +56,17 @@ namespace TestValidations
         [TestMethod]
         public void TestClosedRangeIncludingLowerLimit()
         {
-            validation = new IntegerRangeValidation("Jahr", PragerFensterSturz, true, WestfaelischerFrieden, false);
+            validation = new IntegerRangeValidation("Jahr", "Jahr", PragerFensterSturz, true, WestfaelischerFrieden, false);
 
             Assert.IsFalse(CheckInput(Urknall));
             Assert.IsFalse(CheckInput(EntdeckungAmerikas));
-            Assert.IsFalse(CheckInput(PragerFensterSturz - 1));
+            Assert.IsFalse(CheckInput(LetztesFriedensjahr));
             Assert.IsTrue(CheckInput(PragerFensterSturz));
-            Assert.IsTrue(CheckInput(PragerFensterSturz + 1));
+            Assert.IsTrue(CheckInput(FriedrichWinterkoenig));
             Assert.IsTrue(CheckInput(ErmordungWallensteins));
-            Assert.IsTrue(CheckInput(WestfaelischerFrieden - 1));
+            Assert.IsTrue(CheckInput(UlmerWaffenstillstand));
             Assert.IsFalse(CheckInput(WestfaelischerFrieden));
-            Assert.IsFalse(CheckInput(WestfaelischerFrieden + 1));
+            Assert.IsFalse(CheckInput(ErstesFriedensjahr));
             Assert.IsFalse(CheckInput(Mondlandung));
             Assert.IsFalse(CheckInput(SanktNimmerleinsTag));
         }
@@ -98,60 +74,52 @@ namespace TestValidations
         [TestMethod]
         public void TestClosedRangeIncludingUpperLimit()
         {
-            validation = new IntegerRangeValidation("Jahr", PragerFensterSturz, false, WestfaelischerFrieden, true);
+            validation = new IntegerRangeValidation("Jahr", "Jahr", PragerFensterSturz, false, WestfaelischerFrieden, true);
 
             Assert.IsFalse(CheckInput(Urknall));
             Assert.IsFalse(CheckInput(EntdeckungAmerikas));
-            Assert.IsFalse(CheckInput(PragerFensterSturz - 1));
+            Assert.IsFalse(CheckInput(LetztesFriedensjahr));
             Assert.IsFalse(CheckInput(PragerFensterSturz));
-            Assert.IsTrue(CheckInput(PragerFensterSturz + 1));
+            Assert.IsTrue(CheckInput(FriedrichWinterkoenig));
             Assert.IsTrue(CheckInput(ErmordungWallensteins));
-            Assert.IsTrue(CheckInput(WestfaelischerFrieden - 1));
+            Assert.IsTrue(CheckInput(UlmerWaffenstillstand));
             Assert.IsTrue(CheckInput(WestfaelischerFrieden));
-            Assert.IsFalse(CheckInput(WestfaelischerFrieden + 1));
+            Assert.IsFalse(CheckInput(ErstesFriedensjahr));
             Assert.IsFalse(CheckInput(Mondlandung));
             Assert.IsFalse(CheckInput(SanktNimmerleinsTag));
         }
         [TestMethod]
         public void TestClosedRangeIncludingNoLimits()
         {
-            validation = new IntegerRangeValidation("Jahr", PragerFensterSturz, false, WestfaelischerFrieden, false);
+            validation = new IntegerRangeValidation("Jahr", "Jahr", PragerFensterSturz, false, WestfaelischerFrieden, false);
 
             Assert.IsFalse(CheckInput(Urknall));
             Assert.IsFalse(CheckInput(EntdeckungAmerikas));
-            Assert.IsFalse(CheckInput(PragerFensterSturz - 1));
+            Assert.IsFalse(CheckInput(LetztesFriedensjahr));
             Assert.IsFalse(CheckInput(PragerFensterSturz));
-            Assert.IsTrue(CheckInput(PragerFensterSturz + 1));
+            Assert.IsTrue(CheckInput(FriedrichWinterkoenig));
             Assert.IsTrue(CheckInput(ErmordungWallensteins));
-            Assert.IsTrue(CheckInput(WestfaelischerFrieden - 1));
+            Assert.IsTrue(CheckInput(UlmerWaffenstillstand));
             Assert.IsFalse(CheckInput(WestfaelischerFrieden));
-            Assert.IsFalse(CheckInput(WestfaelischerFrieden + 1));
+            Assert.IsFalse(CheckInput(ErstesFriedensjahr));
             Assert.IsFalse(CheckInput(Mondlandung));
             Assert.IsFalse(CheckInput(SanktNimmerleinsTag));
-        }
-
-        bool CheckInput(int jahr)
-        {
-            string message = String.Empty;
-            Ereignis ereignis = new Ereignis();
-            ereignis.Jahr = jahr;
-            return validation.ValidateInput(jahr, ereignis, ref message);
         }
 
         [TestMethod]
         public void TestOpenRangeIncludingLowerLimit()
         {
-            validation = new IntegerRangeValidation("Jahr", PragerFensterSturz, true, true);
+            validation = new IntegerRangeValidation("Jahr", "Jahr", PragerFensterSturz, true, true);
 
             Assert.IsFalse(CheckInput(Urknall));
             Assert.IsFalse(CheckInput(EntdeckungAmerikas));
-            Assert.IsFalse(CheckInput(PragerFensterSturz - 1));
+            Assert.IsFalse(CheckInput(LetztesFriedensjahr));
             Assert.IsTrue(CheckInput(PragerFensterSturz));
-            Assert.IsTrue(CheckInput(PragerFensterSturz + 1));
+            Assert.IsTrue(CheckInput(FriedrichWinterkoenig));
             Assert.IsTrue(CheckInput(ErmordungWallensteins));
-            Assert.IsTrue(CheckInput(WestfaelischerFrieden - 1));
+            Assert.IsTrue(CheckInput(UlmerWaffenstillstand));
             Assert.IsTrue(CheckInput(WestfaelischerFrieden));
-            Assert.IsTrue(CheckInput(WestfaelischerFrieden + 1));
+            Assert.IsTrue(CheckInput(ErstesFriedensjahr));
             Assert.IsTrue(CheckInput(Mondlandung));
             Assert.IsTrue(CheckInput(SanktNimmerleinsTag));
         }
@@ -159,17 +127,17 @@ namespace TestValidations
         [TestMethod]
         public void TestOpenRangeNotIncludingLowerLimit()
         {
-            validation = new IntegerRangeValidation("Jahr", PragerFensterSturz, true, false);
+            validation = new IntegerRangeValidation("Jahr", "Jahr", PragerFensterSturz, true, false);
 
             Assert.IsFalse(CheckInput(Urknall));
             Assert.IsFalse(CheckInput(EntdeckungAmerikas));
-            Assert.IsFalse(CheckInput(PragerFensterSturz - 1));
+            Assert.IsFalse(CheckInput(LetztesFriedensjahr));
             Assert.IsFalse(CheckInput(PragerFensterSturz));
-            Assert.IsTrue(CheckInput(PragerFensterSturz + 1));
+            Assert.IsTrue(CheckInput(FriedrichWinterkoenig));
             Assert.IsTrue(CheckInput(ErmordungWallensteins));
-            Assert.IsTrue(CheckInput(WestfaelischerFrieden - 1));
+            Assert.IsTrue(CheckInput(UlmerWaffenstillstand));
             Assert.IsTrue(CheckInput(WestfaelischerFrieden));
-            Assert.IsTrue(CheckInput(WestfaelischerFrieden + 1));
+            Assert.IsTrue(CheckInput(ErstesFriedensjahr));
             Assert.IsTrue(CheckInput(Mondlandung));
             Assert.IsTrue(CheckInput(SanktNimmerleinsTag));
         }
@@ -177,17 +145,17 @@ namespace TestValidations
         [TestMethod]
         public void TestOpenRangeIncludingUpperLimit()
         {
-            validation = new IntegerRangeValidation("Jahr", WestfaelischerFrieden, false, true);
+            validation = new IntegerRangeValidation("Jahr", "Jahr", WestfaelischerFrieden, false, true);
 
             Assert.IsTrue(CheckInput(Urknall));
             Assert.IsTrue(CheckInput(EntdeckungAmerikas));
-            Assert.IsTrue(CheckInput(PragerFensterSturz - 1));
+            Assert.IsTrue(CheckInput(LetztesFriedensjahr));
             Assert.IsTrue(CheckInput(PragerFensterSturz));
-            Assert.IsTrue(CheckInput(PragerFensterSturz + 1));
+            Assert.IsTrue(CheckInput(FriedrichWinterkoenig));
             Assert.IsTrue(CheckInput(ErmordungWallensteins));
-            Assert.IsTrue(CheckInput(WestfaelischerFrieden - 1));
+            Assert.IsTrue(CheckInput(UlmerWaffenstillstand));
             Assert.IsTrue(CheckInput(WestfaelischerFrieden));
-            Assert.IsFalse(CheckInput(WestfaelischerFrieden + 1));
+            Assert.IsFalse(CheckInput(ErstesFriedensjahr));
             Assert.IsFalse(CheckInput(Mondlandung));
             Assert.IsFalse(CheckInput(SanktNimmerleinsTag));
         }
@@ -195,32 +163,45 @@ namespace TestValidations
         [TestMethod]
         public void TestOpenRangeNotIncludingUpperLimit()
         {
-            validation = new IntegerRangeValidation("Jahr", WestfaelischerFrieden, false, false);
+            validation = new IntegerRangeValidation("Jahr", "Jahr", WestfaelischerFrieden, false, false);
 
             Assert.IsTrue(CheckInput(Urknall));
             Assert.IsTrue(CheckInput(EntdeckungAmerikas));
-            Assert.IsTrue(CheckInput(PragerFensterSturz - 1));
+            Assert.IsTrue(CheckInput(LetztesFriedensjahr));
             Assert.IsTrue(CheckInput(PragerFensterSturz));
-            Assert.IsTrue(CheckInput(PragerFensterSturz + 1));
+            Assert.IsTrue(CheckInput(FriedrichWinterkoenig));
             Assert.IsTrue(CheckInput(ErmordungWallensteins));
-            Assert.IsTrue(CheckInput(WestfaelischerFrieden - 1));
+            Assert.IsTrue(CheckInput(UlmerWaffenstillstand));
             Assert.IsFalse(CheckInput(WestfaelischerFrieden));
-            Assert.IsFalse(CheckInput(WestfaelischerFrieden + 1));
+            Assert.IsFalse(CheckInput(ErstesFriedensjahr));
             Assert.IsFalse(CheckInput(Mondlandung));
             Assert.IsFalse(CheckInput(SanktNimmerleinsTag));
         }
 
+        private bool CheckInput(int jahr)
+        {
+            string message = String.Empty;
+            TestIntegerObject testObject = new TestIntegerObject();
+            testObject.Jahr = jahr;
+            return validation.ValidateInput(jahr, testObject, ref message);
+        }
+
         readonly int Urknall = int.MinValue;
         readonly int EntdeckungAmerikas = 1492;
+        readonly int LetztesFriedensjahr = 1617;
         readonly int PragerFensterSturz = 1618;
+        readonly int FriedrichWinterkoenig = 1619;
         readonly int ErmordungWallensteins = 1633;
+        readonly int UlmerWaffenstillstand = 1647;
         readonly int WestfaelischerFrieden = 1648;
+        readonly int ErstesFriedensjahr = 1649;
         readonly int Mondlandung = 1969;
         readonly int SanktNimmerleinsTag = int.MaxValue;
 
         IntegerRangeValidation validation = null;
     }
-    class Ereignis : BaseObject
+
+    class TestIntegerObject : BaseObject
     {
         public int Jahr { get; set; }
     }

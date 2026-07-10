@@ -69,9 +69,8 @@ namespace TestValidations
         //
         #endregion
 
-
         [TestMethod]
-        public void TestMisingValidation()
+        public void TestMissingValidation()
         {
             Record record = records.GetRecord(3);
 
@@ -109,7 +108,7 @@ namespace TestValidations
             Interprets interprets = new Interprets();
             interprets.FillInterprets();
             Interpret interpret = interprets.GetInterpret(5);
-            BaseValidations.AddValidation<Interpret>(new UniqueNameValidation("Name", 4, 14, interprets));
+            BaseValidations.AddValidation<Interpret>(new UniqueNameValidation("Name", "Name", 4, 14, interprets));
 
             string error = string.Empty;
             bool ok1 = BaseValidations.ValidateInput("Name", "Forigner", interpret, ref error);

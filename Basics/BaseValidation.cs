@@ -11,10 +11,12 @@ namespace Basics
         /// <summary>
         /// Constructor
         /// </summary>
-        /// <param name="fieldname">Feldname</param>
-        protected BaseValidation(string fieldname)
+        /// <param name="fieldName">Feldname</param>
+        /// <param name="displayFieldName">Feldname fuer die Anzeige</param>
+        protected BaseValidation(string fieldName, string displayFieldName)
         {
-            FieldName = fieldname;
+            FieldName = fieldName;
+            DisplayFieldName = displayFieldName;
         }
 
         /// <summary>
@@ -25,7 +27,10 @@ namespace Basics
         /// <param name="error">Fehler, falls Eingabe falsch</param>
         /// <returns>Eingabe korrekt</returns>
         public abstract bool ValidateInput(object obj, BaseObject bo, ref string error);
-
+        
+        /// <summary>
+        /// Feldname fuer den Zugriff auf das Objekt
+        /// </summary>
         public string FieldName { get; private set; }
 
         /// <summary>
@@ -42,6 +47,11 @@ namespace Basics
             Log.Write(TraceLevel.Error, "Validation", "ValidateInput", message);
             Debug.Assert(false, message);
         }
+
+        /// <summary>
+        /// Feldname fuer die Anzeige in Fehlermeldungen
+        /// </summary>
+        protected string DisplayFieldName {  get; private set; }
     }
 
     /// <summary>
@@ -53,8 +63,8 @@ namespace Basics
     /// <typeparam name="T">Enumerations-Typ</typeparam>
     public class EnumValidation<T> : BaseValidation where T : struct
     {
-        public EnumValidation(string fieldname)
-          : base(fieldname)
+        public EnumValidation(string fieldname, string displayFieldName)
+          : base(fieldname, displayFieldName)
         {
         }
 
@@ -68,7 +78,7 @@ namespace Basics
                 {
                     if (value.Equals(default(T)))
                     {
-                        error = Resource.ResourceManager.GetMessageFromResource("EnumValidation_NoSelection", FieldName);
+                        error = Resource.ResourceManager.GetMessageFromResource("EnumValidation_NoSelection", DisplayFieldName);
                     }
                     else
                     {
@@ -77,13 +87,13 @@ namespace Basics
                 }
                 else
                 {
-                    error = Resource.ResourceManager.GetMessageFromResource("EnumValidation_Error", FieldName);
+                    error = Resource.ResourceManager.GetMessageFromResource("EnumValidation_Error", DisplayFieldName);
                 }
             }
             catch (Exception ex)
             {
                 ShowConvertError(obj, "Enumeration", ex);
-                error = Resource.ResourceManager.GetMessageFromResource("EnumValidation_Error", FieldName);
+                error = Resource.ResourceManager.GetMessageFromResource("EnumValidation_Error", DisplayFieldName);
             }
             return result;
         }
@@ -95,8 +105,8 @@ namespace Basics
     /// </summary>
     public class LinkValidation : BaseValidation
     {
-        public LinkValidation(string fieldname)
-          : base(fieldname)
+        public LinkValidation(string fieldname, string displayFieldName)
+          : base(fieldname, displayFieldName)
         {
         }
 
@@ -108,7 +118,7 @@ namespace Basics
                 int value = System.Convert.ToInt32(obj);
                 if (value == BaseObject.NotSpecified)
                 {
-                    error = Resource.ResourceManager.GetMessageFromResource("LinkValidation_NotSpecified", FieldName);
+                    error = Resource.ResourceManager.GetMessageFromResource("LinkValidation_NotSpecified", DisplayFieldName);
                 }
                 else
                 {
@@ -118,7 +128,7 @@ namespace Basics
             catch (Exception ex)
             {
                 ShowConvertError(obj, "Id", ex);
-                error = Resource.ResourceManager.GetMessageFromResource("LinkValidation_Error", FieldName);
+                error = Resource.ResourceManager.GetMessageFromResource("LinkValidation_Error", DisplayFieldName);
             }
             return result;
         }

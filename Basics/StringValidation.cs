@@ -10,11 +10,12 @@ namespace Basics
         /// <summary>
         /// Constructor
         /// </summary>
-        /// <param name="fieldname">Feldname</param>
+        /// <param name="fieldName">Feldname</param>
+        /// <param name="displayFieldName">Feldname fuer die Anzeige</param>
         /// <param name="minLength">Mindestlaenge</param>
         /// <param name="maxLength">Maximale Laenge</param>
-        public StringValidation(string fieldname, int minLength, int maxLength)
-          : base(fieldname)
+        public StringValidation(string fieldName, string displayFieldName, int minLength, int maxLength)
+          : base(fieldName, displayFieldName)
         {
             this.minLength = minLength;
             this.maxLength = maxLength;
@@ -24,9 +25,10 @@ namespace Basics
         /// Constructor
         /// </summary>
         /// <param name="fieldname">Feldname</param>
+        /// <param name="displayFieldName">Feldname fuer die Anzeige</param>
         /// <param name="length">Vorgegebene Laenge</param>
-        public StringValidation(string fieldname, int length)
-          : this(fieldname, length, length)
+        public StringValidation(string fieldname, string displayFieldName, int length)
+          : this(fieldname, displayFieldName, length, length)
         {
         }
 
@@ -42,22 +44,22 @@ namespace Basics
             if (length == 0 && maxLength == 0 && minLength == 0)
             {
                 result = false;
-                error = Resource.ResourceManager.GetMessageFromResource("StringValidation_NoInput", FieldName);
+                error = Resource.ResourceManager.GetMessageFromResource("StringValidation_NoInput", DisplayFieldName);
             }
             else if (maxLength == minLength && length != minLength)
             {
                 result = false;
-                error = Resource.ResourceManager.GetMessageFromResource("StringValidation_WrongLength", FieldName, minLength);
+                error = Resource.ResourceManager.GetMessageFromResource("StringValidation_WrongLength", DisplayFieldName, minLength);
             }
             else if (length < minLength)
             {
                 result = false;
-                error = Resource.ResourceManager.GetMessageFromResource("StringValidation_InputTooShort", FieldName, minLength);
+                error = Resource.ResourceManager.GetMessageFromResource("StringValidation_InputTooShort", DisplayFieldName, minLength);
             }
             else if (length > maxLength)
             {
                 result = false;
-                error = Resource.ResourceManager.GetMessageFromResource("StringValidation_InputTooLong", FieldName, maxLength);
+                error = Resource.ResourceManager.GetMessageFromResource("StringValidation_InputTooLong", DisplayFieldName, maxLength);
             }
             else
             {
@@ -80,11 +82,12 @@ namespace Basics
         /// Constructor
         /// </summary>
         /// <param name="fieldname">Feldname</param>
+        /// <param name="displayFieldName">Feldname fuer die Anzeige</param>
         /// <param name="minLength">Mindestlaenge</param>
         /// <param name="maxLength">Maximale Laenge</param>
         /// <param name="bos">Liste, wo der Name der Objekte eindeutig sein muss</param>
-        public UniqueNameValidation(string fieldname, int minLength, int maxLength, BaseObjects bos)
-          : base(fieldname, minLength, maxLength)
+        public UniqueNameValidation(string fieldname, string displayFieldName, int minLength, int maxLength, BaseObjects bos)
+          : base(fieldname, displayFieldName, minLength, maxLength)
         {
             _bos = bos;
         }
@@ -99,7 +102,7 @@ namespace Basics
             bool result = false;
             if (base.ValidateInput(input, ref error))
             {
-                BaseObject boFound = _bos[input];
+                var boFound = _bos[input];
                 result = ValidationTools.CheckNameUnique(bo, boFound, ref error);
             }
             return result;
