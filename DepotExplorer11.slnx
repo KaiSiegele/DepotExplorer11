@@ -1,6 +1,7 @@
 <Solution>
   <Project Path="Basics/Basics.csproj" Id="b127a232-be99-43b0-8141-b5d5ca311ae8" />
   <Project Path="DepotExplorer/DepotExplorer.csproj" Id="57421c1d-7927-402e-b27d-7c75612401ad" />
+  <Project Path="Persistence/Persistence.csproj" Id="e1c76269-3aee-4fcd-b900-a38bdd1802c9" />
   <Project Path="RecordsDataCollection/RecordsDataCollection.csproj" Id="b4f21d03-ce0b-4aee-874a-a59885f8e986" />
   <Project Path="TestBasics/TestBasics.csproj" Id="32402700-2afb-4040-a0df-877db1b66daf" />
   <Project Path="TestTools/TestTools.csproj" Id="ee0d9ef0-0437-45ce-a555-b6fdf260125b" />
