@@ -7,4 +7,5 @@
   <Project Path="TestBasics/TestBasics.csproj" Id="32402700-2afb-4040-a0df-877db1b66daf" />
   <Project Path="TestTools/TestTools.csproj" Id="ee0d9ef0-0437-45ce-a555-b6fdf260125b" />
   <Project Path="Tools/Tools.csproj" Id="9ba86a01-4d50-4909-a87c-2a09f1712551" />
+  <Project Path="UserInterface/UserInterface.csproj" Id="9c5af810-43e2-46cb-9f54-692d33b68e39" />
 </Solution>
