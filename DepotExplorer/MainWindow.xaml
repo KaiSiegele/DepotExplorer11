@@ -1,12 +1,42 @@
 ﻿<Window x:Class="DepotExplorer.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:DepotExplorer"
-        mc:Ignorable="d"
-        Title="MainWindow" Height="450" Width="800">
-    <Grid>
+        Title="Depot Explorer" Height="600" Width="900" MinHeight="600" MinWidth="900" WindowStartupLocation="CenterScreen" Closing="OnWindowClosing" Loaded="OnWindowLoaded" Closed="OnWindowClosed">
 
-    </Grid>
+  <Window.Resources>
+    <ResourceDictionary Source="ResourceDictionary.xaml"></ResourceDictionary>
+  </Window.Resources>
+    <DockPanel>
+        <Menu Height="23" HorizontalAlignment="Stretch" Margin="0,0,0,0" Name="MenuMain" VerticalAlignment="Top" DockPanel.Dock ="Top">
+            <MenuItem Header="Datei">
+                <MenuItem Header="Speichern" Command="Save"/>
+            </MenuItem>
+            <MenuItem Header="Bearbeiten">
+                <MenuItem Header="Einfügen" Command="New" />
+                <MenuItem Header="Ändern" Command="Open"/>
+                <MenuItem Header="Löschen" Command="Delete"/>
+                <MenuItem Header="Ansicht" Command="local:DepotExplorerCommands.ViewBaseObject"/>
+            </MenuItem>
+        </Menu>
+        <ToolBarTray DockPanel.Dock ="Top">
+            <ToolBar>
+                <Button Style="{StaticResource ToolBarButton}" Content="Neu" Command="New" />
+                <Button Style="{StaticResource ToolBarButton}" Content="Ändern" Command="Open" />
+                <Button Style="{StaticResource ToolBarButton}" Content="Löschen" Command="Delete" />
+                <Button Style="{StaticResource ToolBarButton}" Content="Ansicht" Command="local:DepotExplorerCommands.ViewBaseObject" />
+                <Separator></Separator>
+                <Button Style="{StaticResource ToolBarButton}" Content="Speichern" Command="Save"/>
+                <Button Style="{StaticResource ToolBarButton}" Content="Abbruch" Command="ApplicationCommands.Stop" />
+            </ToolBar>
+        </ToolBarTray>
+        <TabControl Name="TabControlMain" VerticalContentAlignment="Stretch" TabStripPlacement="Left">
+            <TabItem Header="Daten" Name="TabItemData">
+                <local:DataSelectionControl x:Name="Data"></local:DataSelectionControl>
+            </TabItem>
+            <TabItem Header="Reports" Name="TabItemReports">
+                <local:ReportSelectionControl x:Name="Reports"></local:ReportSelectionControl>
+            </TabItem>
+        </TabControl>
+    </DockPanel>
 </Window>
