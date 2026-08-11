@@ -322,6 +322,31 @@ namespace TestObjects
             Assert.AreEqual(0, interprets.Count());
         }
 
+        [TestMethod]
+        public void TestRemoveAllObjects()
+        {
+            const int newId = 39;
+            Interpret bobSeger = new Interpret(newId, "Bob Seger", Country.USA, 4, DateTime.Now)
+            {
+                ObjectState = ObjectState.Inserted
+            };
+
+            bool ok1 = interprets.InsertObject(bobSeger);
+            bool ok2 = interprets.SetObjectAsRemoved(4);
+            Interpret rush = interprets.GetInterpret(11);
+            rush.ObjectState = ObjectState.Updated;
+
+            Assert.IsTrue(ok1, "Interpret erfolgreich eingefügt");
+            Assert.IsTrue(ok2, "Interpret erfolgreich SetRemoved gesetzt");
+
+            interprets.RemoveObjects();
+
+            Assert.IsTrue(CheckInterpretState(4, ObjectState.Removed));
+            Assert.IsTrue(CheckInterpretState(5, ObjectState.Removed));
+            Assert.IsTrue(CheckInterpretState(11, ObjectState.Removed));
+            Assert.IsNull(interprets.GetInterpret(newId), "Gelöschter Interpret nicht mehr vorhanden");
+        }
+
         private void CheckAllIds(string desc, BaseObjects bos, IEnumerable<int> ids)
         {
             foreach(int id in ids)

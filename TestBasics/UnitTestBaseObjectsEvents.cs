@@ -231,6 +231,15 @@ namespace TestObjects
             CheckObjectEvents(0, 0, 0);
         }
 
+        [TestMethod]
+        public void TestBaseObjectsRemoved()
+        {
+            records.RemoveObjects();
+
+            CheckObjectsEvents(true, true, false);
+            CheckObjectEvents(0, 0, 0);
+        }
+
         private void CheckObjectEvents(int expectedInserted, int expectedUpdated, int expectedRemoved)
         {
             Assert.AreEqual(expectedInserted, listener.ObjectInserted);

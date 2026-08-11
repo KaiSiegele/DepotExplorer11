@@ -439,8 +439,8 @@ namespace Basics
 
         /// <summary>
         /// Zeigt an, dass alle vorhandenen Objekte erfolgreich in der Datenbank gespeichert wurden
-        /// Alle als gelöscht gekennzeichneten Objekte werden gelöscht
-        /// Bei den geänderten Objekte wird der Status zurückgesetzt
+        /// * Alle als gelöscht gekennzeichneten Objekte werden gelöscht
+        /// * Bei den geänderten Objekte wird der Status auf Stored gesetzt
         /// </summary>
         public void SetObjectsAsStored()
         {
@@ -457,6 +457,27 @@ namespace Basics
             }
         }
 
+        /// <summary>
+        /// Löscht alle Objekte
+        /// * Alle neuen Objekte werden gelöscht
+        /// * Bei allen gespeicherten Objekten wird der Status auf gelöscht gesetzt
+        /// </summary>
+        public void RemoveObjects()
+        {
+            StartsLoadingObjects(null);
+            List<BaseObject> bosDeleted = GetObjects<BaseObject>(bo => bo.ObjectState == ObjectState.Inserted).ToList();
+            foreach (var bo in bosDeleted)
+            {
+                RemoveObject(bo, false);
+            }
+
+            List<BaseObject> bosStored = GetObjects<BaseObject>(bo => bo.ObjectState == ObjectState.Stored || bo.ObjectState == ObjectState.Updated).ToList();
+            foreach (var bo in bosStored)
+            {
+                bo.ObjectState = ObjectState.Removed;
+            }
+            LoadObjectsFinished(null);
+        }
         #endregion
 
         public OnBaseObjectInserted Inserted;
