@@ -49,7 +49,7 @@ namespace TestObjects
             ObjectUpdated = id;
         }
 
-        private void OnObjectRemoved(int id)
+        private void OnObjectRemoved(int id, BaseObject baseObject)
         {
             ObjectRemoved = id;
         }

@@ -112,7 +112,7 @@ namespace UserInterface
         /// <param name="id">Id des Objekts</param>
         public void RemoveViewModel(int id)
         {
-            OnObjectRemoved(id);
+            OnObjectRemoved(id, null);
         }
 
         /// <summary>
@@ -235,7 +235,7 @@ namespace UserInterface
             }
         }
 
-        private void OnObjectRemoved(int id)
+        private void OnObjectRemoved(int id, BaseObject baseObject)
         {
             ObjectViewModel bvm = GetObjectViewModel(id);
             if (bvm != null)

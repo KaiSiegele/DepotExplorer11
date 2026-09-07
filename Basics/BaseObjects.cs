@@ -24,7 +24,8 @@ namespace Basics
     /// dass ein Objekt gelöscht oder als gelöscht gekennzeichnet wurde
     /// </summary>
     /// <param name="id">Id des gelöschten Objekts</param>
-    public delegate void OnBaseObjectRemoved(int id);
+    /// <param name="baseObject">Gelöschtes Objekt</param>
+    public delegate void OnBaseObjectRemoved(int id, BaseObject baseObject);
 
     /// <summary>
     /// Signatur für eine Callback-Methode, um zu erfahren,
@@ -405,7 +406,7 @@ namespace Basics
                         result = true;
                         if (Removed != null)
                         {
-                            Removed(id);
+                            Removed(id, bo);
                         }
                     }
                     else
@@ -420,7 +421,7 @@ namespace Basics
                     bo.ObjectState = ObjectState.Removed;
                     if (Removed != null)
                     {
-                        Removed(id);
+                        Removed(id, bo);
                     }
                 }
                 else
@@ -509,7 +510,7 @@ namespace Basics
                 {
                     if (Removed != null)
                     {
-                        Removed(id);
+                        Removed(id, baseObject);
                     }
                 }
             }
