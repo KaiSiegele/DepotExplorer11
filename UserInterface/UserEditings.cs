@@ -11,6 +11,24 @@ namespace UserInterface
     public static class UserEditings
     {
         /// <summary>
+        ///  Stellt fest, in welchen Controls gerade ein Objekte verändert werden
+        /// </summary>
+        /// <param name="editControls">Liste der Ids der Control und der Name des </param>
+        /// <param name="controlNames">Namen der Objekte die geändert werden</param>
+        /// <returns>true, wenn gerade Objekte geändert werden, ansonsten false</returns>
+        public static bool HasUserEditings(List<Tuple<int, string>> editControls, List<string> controlNames)
+        {
+            foreach (var editControl in editControls)
+            {
+                if (HasUserEditing(editControl.Item1, true))
+                {
+                    controlNames.Add(editControl.Item2);
+                }
+            }
+            return controlNames.Count > 0;
+        }
+
+        /// <summary>
         /// Stellt fest, ob im Control mit der übergebenen Id gerade ein Object angezeigt oder verändert wird
         /// </summary>
         /// <param name="editControlId">Id des EditControls</param>

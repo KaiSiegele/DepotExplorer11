@@ -78,15 +78,7 @@ namespace DepotExplorer
 
             List<string> lstObjectsEditing = new List<string>();
 
-            foreach (var control in lstControls)
-            {
-                if (UserEditings.HasUserEditing(control.Item1, true))
-                {
-                    lstObjectsEditing.Add(control.Item2);
-                }
-            }
-
-            if (lstObjectsEditing.Count > 0)
+            if (UserEditings.HasUserEditings(lstControls, lstObjectsEditing))
             {
                 objectsEditing = Misc.GetNamesAsString(lstObjectsEditing);
                 return true;
