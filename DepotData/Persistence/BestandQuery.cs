@@ -35,15 +35,15 @@ namespace DepotData
 
         protected override bool Update(BaseObject bo, Error error)
         {
-            string query = @"update Bestaende set Jahr=@jahr, Wertpapier=@wertpapier, Anteile=@anteile, Kauf=@kauf, Verkauf=@verkauf, Dividende=@dividende where Id = @id and Depot=@depot";
-            bool result = DatabaseHandle.Execute(query, bo, "Depot,Wertpapier,Jahr,Anteile,Kauf,Verkauf,Dividende,Id", error);
+            string query = @"update Bestaende set Jahr=@jahr, Wertpapier=@wertpapier, Anteile=@anteile, Kauf=@kauf, Verkauf=@verkauf, Dividende=@dividende where Id = @id";
+            bool result = DatabaseHandle.Execute(query, bo, "Jahr,Wertpapier,Anteile,Kauf,Verkauf,Dividende,Id", error);
             return result;
         }
 
         protected override bool Remove(BaseObject bo, Error error)
         {
-            string query = @"delete from Bestaende where Id = @id and Depot=@depot";
-            bool result = DatabaseHandle.Execute(query, bo, "Id,Depot", error);
+            string query = @"delete from Bestaende where Id = @id";
+            bool result = DatabaseHandle.Execute(query, bo, "Id", error);
             return result;
         }
     }

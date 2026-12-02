@@ -38,11 +38,6 @@ namespace DepotData
             return result;
         }
 
-        protected override bool Load(BaseObject bo, Error error)
-        {
-            return true;
-        }
-
         protected override bool Insert(BaseObject bo, Error error)
         {
             string query = @"insert into Kurse (Id, Jahr, Wertpapier, Wert) values (@id, @jahr, @wertpapier, @wert)";
@@ -52,15 +47,15 @@ namespace DepotData
 
         protected override bool Update(BaseObject bo, Error error)
         {
-            string query = @"update Kurse set Jahr=@jahr, Wert=@wert where Id=@id and Wertpapier=@wertpapier";
-            bool result = DatabaseHandle.Execute(query, bo, "Jahr,Wert,Id,Wertpapier", error);
+            string query = @"update Kurse set Jahr=@jahr, Wert=@wert where Id=@id";
+            bool result = DatabaseHandle.Execute(query, bo, "Jahr,Wert,Id", error);
             return result;
         }
 
         protected override bool Remove(BaseObject bo, Error error)
         {
-            string query = @"delete from Kurse where Id = @id and Wertpapier=@wertpapier";
-            bool result = DatabaseHandle.Execute(query, bo, "Id,Wertpapier", error);
+            string query = @"delete from Kurse where Id = @id";
+            bool result = DatabaseHandle.Execute(query, bo, "Id", error);
             return result;
         }
     }
